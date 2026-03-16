@@ -26,7 +26,7 @@ export function ChatInput({
   const textareaRef = useRef<HTMLTextAreaElement>(null);
   const [isDragging, setIsDragging] = useState(false);
   const [attachments, setAttachments] = useState<
-    { id: string; name: string; type: string; dataUrl: string }[]
+  { id: string; name: string; type: string; dataUrl: string; diseaseType: string }[]
   >([]);
   const [interimTranscript, setInterimTranscript] = useState("");
 
@@ -122,15 +122,20 @@ export function ChatInput({
           { id: `${Date.now()}-${i}`, name: f.name, type: f.type, dataUrl },
         ]);
       } catch (e) {
-        setAttachments((prev) => [
-          ...prev,
-          {
-            id: `${Date.now()}-${i}`,
-            name: f.name,
-            type: f.type || "file",
-            dataUrl: "",
-          },
-        ]);
+        const diseaseType = window.confirm("Is this a Skin disease image? Click OK for Skin, Cancel for Oral")
+  ? "skin"
+  : "oral";
+
+setAttachments((prev) => [
+  ...prev,
+  {
+    id: crypto.randomUUID(),
+    name: f.name,
+    type: f.type,
+    dataUrl,
+    diseaseType,
+  },
+]);
       }
     }
     // keep focus and height adjustments
